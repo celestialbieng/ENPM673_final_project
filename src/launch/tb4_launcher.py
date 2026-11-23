@@ -39,7 +39,7 @@ def get_ros2_nodes(*args):
         package='webots_ros2_driver',
         executable='driver',
         output='screen',
-        additional_env={'WEBOTS_CONTROLLER_URL': 'turtlebot4'},
+        additional_env={'WEBOTS_CONTROLLER_URL': 'tcp://192.168.64.1:1234/turtlebot4'}, #additional_env={'WEBOTS_CONTROLLER_URL': 'turtlebot4'},
         parameters=[
             {
                 'robot_description': tb4_description,
@@ -61,9 +61,9 @@ def get_ros2_nodes(*args):
             )
         ],
         additional_env={
-            'WEBOTS_CONTROLLER_URL': 'ipc://1234/ball_robot',
-            'WEBOTS_HOME': '/usr/local/webots',
-            'LD_LIBRARY_PATH': '/usr/local/webots/lib/controller',
+            'WEBOTS_CONTROLLER_URL': 'tcp://192.168.64.1:1234/ball_robot',#'WEBOTS_CONTROLLER_URL': 'ipc://1234/ball_robot',
+            #'WEBOTS_HOME': '/usr/local/webots',
+            #'LD_LIBRARY_PATH': '/usr/local/webots/lib/controller',
         },
         output='screen',
     )
@@ -129,7 +129,7 @@ def get_ros2_nodes(*args):
         spawn_URDF_tb4,
         robot_state_publisher,
         footprint_publisher,
-        ball_robot_driver,
+        #ball_robot_driver,
         load_jsb,
         configure_jsb,
         load_diff,
@@ -183,5 +183,5 @@ def generate_launch_description():
             default_value='house.wbt',
             description='Choose one of the world files from the tb4_sim share directory'
         ),
-        OpaqueFunction(function=launch_webots),
+        #OpaqueFunction(function=launch_webots),
     ] + get_ros2_nodes())
